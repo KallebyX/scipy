@@ -543,6 +543,20 @@ depicted by a continuous blue line.
 The deviations between the desired gains and the calculated response can be reduced
 by increasing the number of taps.
 
+Designing a filter is only half of the task; it also has to be applied to a
+signal. The following example applies a band-pass FIR filter, designed with
+:func:`firwin`, to a synthetic surface electromyography (EMG) signal sampled
+at 2 kHz. The 20 Hz to 400 Hz pass band removes a slow movement artifact
+while keeping the contraction bursts. Because the filter has linear phase,
+its constant group delay of ``(numtaps - 1) / 2`` samples can be compensated
+for exactly, so the filtered signal lines up with the original. The example
+also checks the result numerically: it reports the attenuation of the
+artifact and the correlation between the filtered and the clean signal.
+
+.. plot:: tutorial/examples/signal_Filtering_firwin_emg_example.py
+    :alt: Example of applying a band-pass FIR filter to a synthetic EMG signal
+          to remove a slow movement artifact.
+
 Note that the functions :func:`firwin`, :func:`firwin2` and :func:`freqz` use different
 default sampling frequencies.
 
